@@ -8,10 +8,17 @@ public class PlayerWarmth : MonoBehaviour
     [SerializeField] private float insideLossRate = 0.1f;
     [SerializeField] private float warmthGainRate = 2f;
 
+    [Header("Cold Damage")]
+    [SerializeField] private PlayerHealth playerHealth;
+    [SerializeField] private float coldDamage = 5f;
+    [SerializeField] private float coldDamageInterval = 3f;
+
+    private float coldDamageTimer;
+
     public float CurrentWarmth {  get; private set; }
 
-    [field: SerializeField] public bool isInside {  get; private set; }
-    [field: SerializeField] public bool isHeated { get; private set; }
+    public bool isInside {  get; private set; }
+    public bool isHeated { get; private set; }
 
     public event Action OnWarmthChanged;
 
@@ -32,6 +39,8 @@ public class PlayerWarmth : MonoBehaviour
         {
             ChangeWarmth(-outsideLossRate * Time.deltaTime);
         }
+
+        TakeColdDamage();
     }
     public void ChangeWarmth(float amount)
     {
@@ -42,6 +51,23 @@ public class PlayerWarmth : MonoBehaviour
         CurrentWarmth = newWarmth;
 
         OnWarmthChanged?.Invoke();
+    }
+
+    private void TakeColdDamage()
+    {
+        if(CurrentWarmth <= 0f)
+        {
+            coldDamageTimer += Time.deltaTime;
+
+            if(coldDamageTimer >= coldDamageInterval)
+            {
+                playerHealth.TakeDamage(coldDamage);
+                coldDamageTimer = 0f;
+            }
+        } else
+        {
+            coldDamageTimer = 0f;
+        }
     }
     public void SetInside(bool value)
     {

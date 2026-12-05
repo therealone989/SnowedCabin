@@ -51,6 +51,8 @@ public class Oven : MonoBehaviour, IInteractable
             woodLogs[i].SetActive(i < currentLogs);
         }
 
+        // Feuereffekt aktivieren je nach IsBurning
+
         playerWarmth.SetHeated(IsBurning);
     }
 
