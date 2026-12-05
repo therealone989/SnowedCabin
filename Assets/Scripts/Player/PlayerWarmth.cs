@@ -10,25 +10,14 @@ public class PlayerWarmth : MonoBehaviour
 
     public float CurrentWarmth {  get; private set; }
 
-    public bool isInside {  get; private set; }
-    public bool isHeated { get; private set; }
+    [field: SerializeField] public bool isInside {  get; private set; }
+    [field: SerializeField] public bool isHeated { get; private set; }
 
     public event Action OnWarmthChanged;
 
     private void Awake()
     {
         CurrentWarmth = maxWarmth;
-    }
-
-    public void ChangeWarmth(float amount)
-    {
-        float newWarmth = Mathf.Clamp(CurrentWarmth + amount, 0f, maxWarmth);
-
-        if (newWarmth == CurrentWarmth) return;
-
-        CurrentWarmth = newWarmth;
-
-        OnWarmthChanged?.Invoke();
     }
 
     private void Update()
@@ -43,5 +32,28 @@ public class PlayerWarmth : MonoBehaviour
         {
             ChangeWarmth(-outsideLossRate * Time.deltaTime);
         }
+    }
+    public void ChangeWarmth(float amount)
+    {
+        float newWarmth = Mathf.Clamp(CurrentWarmth + amount, 0f, maxWarmth);
+
+        if (newWarmth == CurrentWarmth) return;
+
+        CurrentWarmth = newWarmth;
+
+        OnWarmthChanged?.Invoke();
+    }
+    public void SetInside(bool value)
+    {
+        isInside = value;
+    }
+
+    public void SetHeated(bool value) {
+        isHeated = value; 
+    }
+
+    public float GetWarmthNormalized()
+    {
+        return CurrentWarmth / maxWarmth;
     }
 }
