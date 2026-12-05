@@ -22,14 +22,24 @@ public class WeatherManager : MonoBehaviour
     [Header("Fog Settings")]
     [SerializeField] private float minFogDensity = 0.002f;
     [SerializeField] private float maxFogDensity = 0.06f;
+    [SerializeField] private float indoorTransitionSpeed = 1f;
+    private float indoorBlend = 0f;
+    [Header("Indoor Settings")]
+    [SerializeField] private float indoorFogMultiplier = 0.1f;
+    private bool isIndoors;
+    public bool IsInDoors => isIndoors;
 
     [Header("Audio Settings")]
     [SerializeField] private AudioSource coldWindAudio;
     [SerializeField] private AudioSource blizzardWindAudio;
-
-    [SerializeField] private float minColdWindVolume = 0.4f;
-    [SerializeField] private float maxColdWindVolume = 0.15f;
+    [SerializeField] private float minColdWindVolume = 0.15f;
+    [SerializeField] private float maxColdWindVolume = 4f;
     [SerializeField] private float maxBlizzardVolume = 0.8f;
+    [SerializeField] private AudioLowPassFilter coldWindFilter;
+    [SerializeField] private AudioLowPassFilter blizzardWindFilter;
+    [SerializeField] private float outdoorCutoff = 22000f;
+    [SerializeField] private float indoorCutoff = 800f;
+    [SerializeField] private float indoorVolumeMultiplier = 0.25f;
 
     public float WeatherIntensity => weatherIntensity;
 
@@ -43,6 +53,8 @@ public class WeatherManager : MonoBehaviour
     }
     private void Update()
     {
+        UpdateIndoorBlend();
+        UpdateIndoorAudio();
         UpdateSnow();
         UpdateWind();
         UpdateFog();
@@ -69,15 +81,41 @@ public class WeatherManager : MonoBehaviour
 
     private void UpdateFog()
     {
-        RenderSettings.fogDensity = Mathf.Lerp(minFogDensity, maxFogDensity, weatherIntensity);
+        float fogDensity = Mathf.Lerp(minFogDensity, maxFogDensity, weatherIntensity);
+
+        fogDensity *= Mathf.Lerp(1f, indoorFogMultiplier, indoorBlend);
+
+        RenderSettings.fogDensity = fogDensity;
     }
 
     private void UpdateWindAudio()
     {
+        float volumeMultiplier = Mathf.Lerp(1f, indoorVolumeMultiplier, indoorBlend);
         float blizzardIntensity = weatherIntensity * weatherIntensity;
 
         coldWindAudio.volume = Mathf.Lerp(maxColdWindVolume, minColdWindVolume, weatherIntensity);
 
         blizzardWindAudio.volume = Mathf.Lerp(0f, maxBlizzardVolume, blizzardIntensity);
+        coldWindAudio.volume *= volumeMultiplier;
+        blizzardWindAudio.volume *= volumeMultiplier;
+    }
+
+    public void SetInDoors(bool inDoors)
+    {
+        isIndoors = inDoors;
+    }
+
+
+    private void UpdateIndoorBlend()
+    {
+        float target = isIndoors ? 1f : 0f;
+        indoorBlend = Mathf.MoveTowards(indoorBlend, target, indoorTransitionSpeed * Time.deltaTime);
+    }
+
+    private void UpdateIndoorAudio()
+    {
+        float cutoff = Mathf.Lerp(outdoorCutoff, indoorCutoff, indoorBlend);
+        coldWindFilter.cutoffFrequency = cutoff;
+        blizzardWindFilter.cutoffFrequency = cutoff;
     }
 }
