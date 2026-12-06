@@ -2080,6 +2080,11 @@ GameObject:
   - component: {fileID: 1602697564}
   - component: {fileID: 1602697565}
   - component: {fileID: 1602697566}
+  - component: {fileID: 1602697571}
+  - component: {fileID: 1602697570}
+  - component: {fileID: 1602697569}
+  - component: {fileID: 1602697568}
+  - component: {fileID: 1602697567}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -2216,6 +2221,83 @@ MonoBehaviour:
   cameraTransform: {fileID: 330585546}
   lookAction: {fileID: -5630151704836100654, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   lookSensibility: 0.1
+--- !u!114 &1602697567
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1602697559}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3b514c95e1dcfd4ebdb92e0d4cc9ddf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerHealth: {fileID: 1602697568}
+  deathCanvas: {fileID: 1764457273}
+  playerControls:
+  - {fileID: 1602697570}
+  - {fileID: 1602697564}
+  - {fileID: 1602697566}
+--- !u!114 &1602697568
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1602697559}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8fd759b7797b3f47a78fd906f1b2863, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  maxHealth: 100
+--- !u!114 &1602697569
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1602697559}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f8101a8665a7d6498fb8a03579e3f23, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  maxWarmth: 100
+  outsideLossRate: 10
+  insideLossRate: 0.1
+  warmthGainRate: 2
+  playerHealth: {fileID: 1602697568}
+  coldDamage: 5
+  coldDamageInterval: 3
+--- !u!114 &1602697570
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1602697559}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2c41a8b30574534e941623b9442235b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerCamera: {fileID: 330585545}
+  interactDistance: 3
+  interactReference: {fileID: 1781555164194001046, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+--- !u!114 &1602697571
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1602697559}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c12951605e443944a2af00f4b8b2ad7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1685519104
 GameObject:
   m_ObjectHideFlags: 0
@@ -2269,6 +2351,11 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &1764457273 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3958438016306582998, guid: a9c5a1e83f135d841885ac0e200b5756, type: 3}
+  m_PrefabInstance: {fileID: 8032145977441827450}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1777724542
 GameObject:
   m_ObjectHideFlags: 0
@@ -9057,6 +9144,14 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1337472304418659762, guid: a9c5a1e83f135d841885ac0e200b5756, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1602697567}
+    - target: {fileID: 1337472304418659762, guid: a9c5a1e83f135d841885ac0e200b5756, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: RestartGame
+      objectReference: {fileID: 0}
     - target: {fileID: 1724115814373814751, guid: a9c5a1e83f135d841885ac0e200b5756, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -9261,6 +9356,14 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -250
       objectReference: {fileID: 0}
+    - target: {fileID: 6683077631026197044, guid: a9c5a1e83f135d841885ac0e200b5756, type: 3}
+      propertyPath: playerWarmth
+      value: 
+      objectReference: {fileID: 1602697569}
+    - target: {fileID: 7149782359663721663, guid: a9c5a1e83f135d841885ac0e200b5756, type: 3}
+      propertyPath: playerHealth
+      value: 
+      objectReference: {fileID: 1602697568}
     - target: {fileID: 7619275306132087084, guid: a9c5a1e83f135d841885ac0e200b5756, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -9285,6 +9388,14 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8165601820117707175, guid: a9c5a1e83f135d841885ac0e200b5756, type: 3}
+      propertyPath: inventory
+      value: 
+      objectReference: {fileID: 1602697571}
+    - target: {fileID: 8450205827102899991, guid: a9c5a1e83f135d841885ac0e200b5756, type: 3}
+      propertyPath: playerWarmth
+      value: 
+      objectReference: {fileID: 1602697569}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
