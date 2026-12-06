@@ -24,9 +24,9 @@ RenderSettings:
   m_AmbientEquatorColor: {r: 0.114, g: 0.125, b: 0.133, a: 1}
   m_AmbientGroundColor: {r: 0.047, g: 0.043, b: 0.035, a: 1}
   m_AmbientIntensity: 0.5
-  m_AmbientMode: 0
+  m_AmbientMode: 3
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
-  m_SkyboxMaterial: {fileID: 2100000, guid: f17f7a0249c6beb4aad9b7d71515a8f7, type: 2}
+  m_SkyboxMaterial: {fileID: 2100000, guid: 6809255c7f5be3e4cb8b057cb8d3969f, type: 2}
   m_HaloStrength: 0.5
   m_FlareStrength: 1
   m_FlareFadeSpeed: 3
@@ -35,7 +35,7 @@ RenderSettings:
   m_DefaultReflectionMode: 0
   m_DefaultReflectionResolution: 128
   m_ReflectionBounces: 1
-  m_ReflectionIntensity: 1
+  m_ReflectionIntensity: 0
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
   m_UseRadianceAmbientProbe: 0
@@ -622,72 +622,6 @@ MonoBehaviour:
     m_MipBias: 0
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
---- !u!1 &332846148
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 332846150}
-  - component: {fileID: 332846149}
-  m_Layer: 0
-  m_Name: WeatherManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &332846149
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 332846148}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f537a712d945b154c939f82c759d8b5d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  snowParticles: {fileID: 1777724545}
-  weatherIntensity: 0
-  minEmission: 100
-  maxEmission: 700
-  minWindSpeed: 0.5
-  maxWindSpeed: 8
-  minFallSpeed: 2
-  maxFallSpeed: 5
-  minFogDensity: 0.003
-  maxFogDensity: 0.045
-  indoorTransitionSpeed: 1
-  indoorFogMultiplier: 0.1
-  coldWindAudio: {fileID: 169162002}
-  blizzardWindAudio: {fileID: 1103297901}
-  minColdWindVolume: 0.4
-  maxColdWindVolume: 0.15
-  maxBlizzardVolume: 0.8
-  coldWindFilter: {fileID: 169162004}
-  blizzardWindFilter: {fileID: 1103297903}
-  outdoorCutoff: 22000
-  indoorCutoff: 800
-  indoorVolumeMultiplier: 0.25
---- !u!4 &332846150
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 332846148}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 59.291603, y: -11.969091, z: 13.090041}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
@@ -1188,6 +1122,127 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &795346019
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 795346020}
+  - component: {fileID: 795346022}
+  - component: {fileID: 795346021}
+  m_Layer: 3
+  m_Name: Point Light
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &795346020
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 795346019}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1.104, y: 3.155, z: 0.23}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4231759215661514521}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &795346021
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 795346019}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Version: 3
+  m_UsePipelineSettings: 1
+  m_AdditionalLightsShadowResolutionTier: 2
+  m_LightLayerMask: 1
+  m_RenderingLayers: 1
+  m_CustomShadowLayers: 0
+  m_ShadowLayerMask: 1
+  m_ShadowRenderingLayers: 1
+  m_LightCookieSize: {x: 1, y: 1}
+  m_LightCookieOffset: {x: 0, y: 0}
+  m_SoftShadowQuality: 0
+--- !u!108 &795346022
+Light:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 795346019}
+  m_Enabled: 1
+  serializedVersion: 11
+  m_Type: 2
+  m_Color: {r: 1, g: 0.6185931, b: 0.23113209, a: 1}
+  m_Intensity: 4
+  m_Range: 12
+  m_SpotAngle: 30
+  m_InnerSpotAngle: 21.80208
+  m_CookieSize: 10
+  m_Shadows:
+    m_Type: 0
+    m_Resolution: -1
+    m_CustomResolution: -1
+    m_Strength: 1
+    m_Bias: 0.05
+    m_NormalBias: 0.4
+    m_NearPlane: 0.2
+    m_CullingMatrixOverride:
+      e00: 1
+      e01: 0
+      e02: 0
+      e03: 0
+      e10: 0
+      e11: 1
+      e12: 0
+      e13: 0
+      e20: 0
+      e21: 0
+      e22: 1
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    m_UseCullingMatrixOverride: 0
+  m_Cookie: {fileID: 0}
+  m_DrawHalo: 0
+  m_Flare: {fileID: 0}
+  m_RenderMode: 0
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RenderingLayerMask: 1
+  m_Lightmapping: 4
+  m_LightShadowCasterMode: 0
+  m_AreaSize: {x: 1, y: 1}
+  m_BounceIntensity: 1
+  m_ColorTemperature: 6570
+  m_UseColorTemperature: 0
+  m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_UseBoundingSphereOverride: 0
+  m_UseViewFrustumForShadowCasterCull: 1
+  m_ForceVisible: 0
+  m_ShadowRadius: 0
+  m_ShadowAngle: 0
+  m_LightUnit: 1
+  m_LuxAtDistance: 1
+  m_EnableSpotReflector: 1
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
@@ -2247,7 +2302,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   player: {fileID: 1602697563}
   heightOffset: 15
-  weatherManager: {fileID: 332846149}
+  weatherManager: {fileID: 2078281971}
 --- !u!199 &1777724544
 ParticleSystemRenderer:
   serializedVersion: 6
@@ -7349,6 +7404,400 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &2078281970
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2078281974}
+  - component: {fileID: 2078281973}
+  - component: {fileID: 2078281972}
+  - component: {fileID: 2078281971}
+  m_Layer: 0
+  m_Name: EnviromentManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2078281971
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2078281970}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f537a712d945b154c939f82c759d8b5d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  snowParticles: {fileID: 1777724545}
+  weatherIntensity: 0
+  minEmission: 100
+  maxEmission: 700
+  minWindSpeed: 0.5
+  maxWindSpeed: 8
+  minFallSpeed: 2
+  maxFallSpeed: 5
+  minFogDensity: 0.003
+  maxFogDensity: 0.045
+  indoorTransitionSpeed: 1
+  indoorFogMultiplier: 0.1
+  coldWindAudio: {fileID: 169162002}
+  blizzardWindAudio: {fileID: 1103297901}
+  minColdWindVolume: 0.4
+  maxColdWindVolume: 0.15
+  maxBlizzardVolume: 0.8
+  coldWindFilter: {fileID: 169162004}
+  blizzardWindFilter: {fileID: 1103297903}
+  outdoorCutoff: 22000
+  indoorCutoff: 800
+  indoorVolumeMultiplier: 0.25
+  weatherIntensityCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0.04953003
+      inSlope: 0.23236027
+      outSlope: 0.23236027
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.24985337
+      value: 0.107586026
+      inSlope: 0.5033993
+      outSlope: 0.5033993
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.6953731
+    - serializedVersion: 3
+      time: 0.5017277
+      value: 0.34977356
+      inSlope: 1.0795169
+      outSlope: 1.0795169
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.7528363
+      value: 0.75267196
+      inSlope: 1.3562584
+      outSlope: 1.3562584
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 1.0006648
+      outSlope: 1.0006648
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  dayNightCycle: {fileID: 2078281972}
+  snowColorGradient:
+    serializedVersion: 2
+    key0: {r: 1, g: 1, b: 1, a: 1}
+    key1: {r: 1, g: 1, b: 1, a: 1}
+    key2: {r: 0.84705883, g: 0.88235295, b: 0.92156863, a: 0}
+    key3: {r: 0.6392157, g: 0.70980394, b: 0.7882353, a: 0}
+    key4: {r: 0.4392157, g: 0.50980395, b: 0.5921569, a: 0}
+    key5: {r: 0, g: 0, b: 0, a: 0}
+    key6: {r: 0, g: 0, b: 0, a: 0}
+    key7: {r: 0, g: 0, b: 0, a: 0}
+    ctime0: 0
+    ctime1: 16384
+    ctime2: 32768
+    ctime3: 49151
+    ctime4: 65535
+    ctime5: 0
+    ctime6: 0
+    ctime7: 0
+    atime0: 0
+    atime1: 65535
+    atime2: 0
+    atime3: 0
+    atime4: 0
+    atime5: 0
+    atime6: 0
+    atime7: 0
+    m_Mode: 0
+    m_ColorSpace: -1
+    m_NumColorKeys: 5
+    m_NumAlphaKeys: 2
+--- !u!114 &2078281972
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2078281970}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3ca986470789a34e97cd67a6212839f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  startHour: 8
+  endHour: 20
+  dayDurationInMinutes: 1
+  debugMode: 0
+  debugDayProgress: 0
+--- !u!114 &2078281973
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2078281970}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a15a5ec5f50c3804fafe30c5dfeebbd8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  dayNightCycle: {fileID: 2078281972}
+  weatherManager: {fileID: 2078281971}
+  directionalLight: {fileID: 410087040}
+  sunDirection: 170
+  sunIntensityCurve:
+    serializedVersion: 2
+    m_Curve: []
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  stormLightMultiplier: 0.3
+  sunColorGradient:
+    serializedVersion: 2
+    key0: {r: 0.77254903, g: 0.8352941, b: 0.9098039, a: 1}
+    key1: {r: 0.95686275, g: 0.9607843, b: 1, a: 1}
+    key2: {r: 0.8156863, g: 0.85882354, b: 0.92156863, a: 0}
+    key3: {r: 0.5803922, g: 0.6509804, b: 0.7647059, a: 0}
+    key4: {r: 0.27450982, g: 0.3529412, b: 0.5019608, a: 0}
+    key5: {r: 0, g: 0, b: 0, a: 0}
+    key6: {r: 0, g: 0, b: 0, a: 0}
+    key7: {r: 0, g: 0, b: 0, a: 0}
+    ctime0: 0
+    ctime1: 16384
+    ctime2: 32768
+    ctime3: 49151
+    ctime4: 65535
+    ctime5: 0
+    ctime6: 0
+    ctime7: 0
+    atime0: 0
+    atime1: 65535
+    atime2: 0
+    atime3: 0
+    atime4: 0
+    atime5: 0
+    atime6: 0
+    atime7: 0
+    m_Mode: 0
+    m_ColorSpace: -1
+    m_NumColorKeys: 5
+    m_NumAlphaKeys: 2
+  ambientColorGradient:
+    serializedVersion: 2
+    key0: {r: 0.50980395, g: 0.5882353, b: 0.6784314, a: 1}
+    key1: {r: 0.6509804, g: 0.7137255, b: 0.78039217, a: 1}
+    key2: {r: 0.50980395, g: 0.5764706, b: 0.65882355, a: 0}
+    key3: {r: 0.28235295, g: 0.3372549, b: 0.43137255, a: 0}
+    key4: {r: 0.27058825, g: 0.3372549, b: 0.43137255, a: 0}
+    key5: {r: 0, g: 0, b: 0, a: 0}
+    key6: {r: 0, g: 0, b: 0, a: 0}
+    key7: {r: 0, g: 0, b: 0, a: 0}
+    ctime0: 0
+    ctime1: 16384
+    ctime2: 32768
+    ctime3: 49151
+    ctime4: 65535
+    ctime5: 0
+    ctime6: 0
+    ctime7: 0
+    atime0: 0
+    atime1: 65535
+    atime2: 0
+    atime3: 0
+    atime4: 0
+    atime5: 0
+    atime6: 0
+    atime7: 0
+    m_Mode: 0
+    m_ColorSpace: -1
+    m_NumColorKeys: 5
+    m_NumAlphaKeys: 2
+  stormAmbientMultiplier: 0.6
+  skyboxMaterial: {fileID: 2100000, guid: 6809255c7f5be3e4cb8b057cb8d3969f, type: 2}
+  skyColorGradient:
+    serializedVersion: 2
+    key0: {r: 0.6431373, g: 0.72156864, b: 0.8, a: 1}
+    key1: {r: 0.7294118, g: 0.78431374, b: 0.83137256, a: 1}
+    key2: {r: 0.54901963, g: 0.61960787, b: 0.6862745, a: 0}
+    key3: {r: 0.34509805, g: 0.4117647, b: 0.49803922, a: 0}
+    key4: {r: 0.09803922, g: 0.14117648, b: 0.21960784, a: 0}
+    key5: {r: 0, g: 0, b: 0, a: 0}
+    key6: {r: 0, g: 0, b: 0, a: 0}
+    key7: {r: 0, g: 0, b: 0, a: 0}
+    ctime0: 0
+    ctime1: 16384
+    ctime2: 32768
+    ctime3: 49151
+    ctime4: 65535
+    ctime5: 0
+    ctime6: 0
+    ctime7: 0
+    atime0: 0
+    atime1: 65535
+    atime2: 0
+    atime3: 0
+    atime4: 0
+    atime5: 0
+    atime6: 0
+    atime7: 0
+    m_Mode: 0
+    m_ColorSpace: -1
+    m_NumColorKeys: 5
+    m_NumAlphaKeys: 2
+  groundColorGradient:
+    serializedVersion: 2
+    key0: {r: 0.7137255, g: 0.77254903, b: 0.83137256, a: 1}
+    key1: {r: 0.77254903, g: 0.80784315, b: 0.84705883, a: 1}
+    key2: {r: 0.6156863, g: 0.6862745, b: 0.74509805, a: 0}
+    key3: {r: 0.39607844, g: 0.45490196, b: 0.5294118, a: 0}
+    key4: {r: 0.09411765, g: 0.12941177, b: 0.19215687, a: 0}
+    key5: {r: 0, g: 0, b: 0, a: 0}
+    key6: {r: 0, g: 0, b: 0, a: 0}
+    key7: {r: 0, g: 0, b: 0, a: 0}
+    ctime0: 0
+    ctime1: 16384
+    ctime2: 32768
+    ctime3: 49151
+    ctime4: 65342
+    ctime5: 0
+    ctime6: 0
+    ctime7: 0
+    atime0: 0
+    atime1: 65535
+    atime2: 0
+    atime3: 0
+    atime4: 0
+    atime5: 0
+    atime6: 0
+    atime7: 0
+    m_Mode: 0
+    m_ColorSpace: -1
+    m_NumColorKeys: 5
+    m_NumAlphaKeys: 2
+  skyExposureCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0.7523575
+      inSlope: 1.1074759
+      outSlope: 1.1074759
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.3820174
+    - serializedVersion: 3
+      time: 0.25086117
+      value: 0.94935745
+      inSlope: 0.04142033
+      outSlope: 0.04142033
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.8006866
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.50476784
+      value: 0.69864124
+      inSlope: -1.170848
+      outSlope: -1.170848
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.24277939
+    - serializedVersion: 3
+      time: 0.7429006
+      value: 0.55730677
+      inSlope: -0.35180083
+      outSlope: -0.35180083
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.9999755
+    - serializedVersion: 3
+      time: 0.99992275
+      value: 0.50242156
+      inSlope: -0.21354273
+      outSlope: -0.21354273
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  fogColorGradient:
+    serializedVersion: 2
+    key0: {r: 0.7137255, g: 0.77254903, b: 0.83137256, a: 1}
+    key1: {r: 0.77254903, g: 0.80784315, b: 0.84705883, a: 1}
+    key2: {r: 0.6156863, g: 0.6862745, b: 0.74509805, a: 0}
+    key3: {r: 0.39607844, g: 0.45490196, b: 0.5294118, a: 0}
+    key4: {r: 0.06666667, g: 0.101960786, b: 0.15686275, a: 0}
+    key5: {r: 0, g: 0, b: 0, a: 0}
+    key6: {r: 0, g: 0, b: 0, a: 0}
+    key7: {r: 0, g: 0, b: 0, a: 0}
+    ctime0: 0
+    ctime1: 16384
+    ctime2: 32768
+    ctime3: 49151
+    ctime4: 65535
+    ctime5: 0
+    ctime6: 0
+    ctime7: 0
+    atime0: 0
+    atime1: 65535
+    atime2: 0
+    atime3: 0
+    atime4: 0
+    atime5: 0
+    atime6: 0
+    atime7: 0
+    m_Mode: 0
+    m_ColorSpace: -1
+    m_NumColorKeys: 5
+    m_NumAlphaKeys: 2
+  stormSkyExposureMultiplier: 1
+--- !u!4 &2078281974
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2078281970}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -4.859748, y: 0.25735188, z: 0.32585716}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2090443304
 GameObject:
   m_ObjectHideFlags: 0
@@ -7909,6 +8358,7 @@ Transform:
   - {fileID: 1347136826}
   - {fileID: 211753376}
   - {fileID: 702532526}
+  - {fileID: 795346020}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!54 &4231759215661514522
@@ -7971,7 +8421,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bda668eacf1803042895488b57fd99b1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  weatherManager: {fileID: 332846149}
+  weatherManager: {fileID: 2078281971}
 --- !u!4 &4409342889946113129
 Transform:
   m_ObjectHideFlags: 0
@@ -8978,6 +9428,6 @@ SceneRoots:
   - {fileID: 1835785750}
   - {fileID: 1427055143}
   - {fileID: 1777724546}
-  - {fileID: 332846150}
   - {fileID: 169162003}
   - {fileID: 1103297902}
+  - {fileID: 2078281974}

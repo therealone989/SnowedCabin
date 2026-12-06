@@ -21,7 +21,7 @@ public class WeatherManager : MonoBehaviour
 
     [Header("Fog Settings")]
     [SerializeField] private float minFogDensity = 0.002f;
-    [SerializeField] private float maxFogDensity = 0.06f;
+    [SerializeField] private float maxFogDensity = 0.045f;
     [SerializeField] private float indoorTransitionSpeed = 1f;
     private float indoorBlend = 0f;
     [Header("Indoor Settings")]
@@ -33,7 +33,7 @@ public class WeatherManager : MonoBehaviour
     [SerializeField] private AudioSource coldWindAudio;
     [SerializeField] private AudioSource blizzardWindAudio;
     [SerializeField] private float minColdWindVolume = 0.15f;
-    [SerializeField] private float maxColdWindVolume = 4f;
+    [SerializeField] private float maxColdWindVolume = 0.4f;
     [SerializeField] private float maxBlizzardVolume = 0.8f;
     [SerializeField] private AudioLowPassFilter coldWindFilter;
     [SerializeField] private AudioLowPassFilter blizzardWindFilter;
@@ -41,6 +41,12 @@ public class WeatherManager : MonoBehaviour
     [SerializeField] private float indoorCutoff = 800f;
     [SerializeField] private float indoorVolumeMultiplier = 0.25f;
 
+    [Header("Weather Progression")]
+    [SerializeField] private AnimationCurve weatherIntensityCurve;
+    [SerializeField] private DayNightCycle dayNightCycle;
+
+    [Header("Snow Color Settings")]
+    [SerializeField] private Gradient snowColorGradient;
     public float WeatherIntensity => weatherIntensity;
 
     public float CurrentWindSpeed => Mathf.Lerp(minWindSpeed, maxWindSpeed, weatherIntensity);
@@ -53,9 +59,11 @@ public class WeatherManager : MonoBehaviour
     }
     private void Update()
     {
+        UpdateWeatherProgression();
         UpdateIndoorBlend();
         UpdateIndoorAudio();
         UpdateSnow();
+        UpdateSnowColor();
         UpdateWind();
         UpdateFog();
         UpdateWindAudio();
@@ -117,5 +125,15 @@ public class WeatherManager : MonoBehaviour
         float cutoff = Mathf.Lerp(outdoorCutoff, indoorCutoff, indoorBlend);
         coldWindFilter.cutoffFrequency = cutoff;
         blizzardWindFilter.cutoffFrequency = cutoff;
+    }
+    private void UpdateWeatherProgression()
+    {
+        SetWeatherIntensity(weatherIntensityCurve.Evaluate(dayNightCycle.DayProgress));
+    }
+
+    private void UpdateSnowColor()
+    {
+        var main = snowParticles.main;
+        main.startColor = snowColorGradient.Evaluate(dayNightCycle.DayProgress);
     }
 }
