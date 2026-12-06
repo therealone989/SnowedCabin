@@ -47,6 +47,7 @@ public class WeatherManager : MonoBehaviour
 
     [Header("Snow Color Settings")]
     [SerializeField] private Gradient snowColorGradient;
+    [SerializeField] private Material snowMaterial;
     public float WeatherIntensity => weatherIntensity;
 
     public float CurrentWindSpeed => Mathf.Lerp(minWindSpeed, maxWindSpeed, weatherIntensity);
@@ -133,7 +134,7 @@ public class WeatherManager : MonoBehaviour
 
     private void UpdateSnowColor()
     {
-        var main = snowParticles.main;
-        main.startColor = snowColorGradient.Evaluate(dayNightCycle.DayProgress);
+        Color snowColor = snowColorGradient.Evaluate(dayNightCycle.DayProgress);
+        snowMaterial.SetColor("_Color", snowColor);
     }
 }

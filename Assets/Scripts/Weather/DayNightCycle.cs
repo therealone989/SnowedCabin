@@ -17,10 +17,13 @@ public class DayNightCycle : MonoBehaviour
     private float dayProgress;
     private float currentHour;
     private int currentDay = 1;
+    private bool isPaused;
     public float DayProgress => dayProgress;
     public float CurrentHour => currentHour;
 
     public int CurrentDay => currentDay;
+
+    public bool IsDayFinished => dayProgress >= 1f;
 
     private void Awake()
     {
@@ -28,6 +31,10 @@ public class DayNightCycle : MonoBehaviour
     }
     private void Update()
     {
+        if (isPaused)
+        {
+            return;
+        }
         UpdateTime();
     }
     private void UpdateTime()
@@ -45,5 +52,16 @@ public class DayNightCycle : MonoBehaviour
         }
 
         currentHour = Mathf.Lerp(startHour, endHour, dayProgress);
+    }
+    public void NextDay()
+    {
+        currentDay++;
+        elapsedTime = 0f;
+        dayProgress = 0f;
+        currentHour = startHour;
+    }
+    public void SetPaused(bool paused)
+    {
+        isPaused = paused;
     }
 }

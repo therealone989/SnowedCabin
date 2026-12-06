@@ -71,4 +71,11 @@ public class Oven : MonoBehaviour, IInteractable
 
         UpdateVisuals();
     }
+
+    public void Extinguish()
+    {
+        currentLogs = 0;
+        remainingBurningTime = 0;
+        UpdateVisuals();
+    }
 }
