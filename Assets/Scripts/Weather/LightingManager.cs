@@ -32,12 +32,18 @@ public class LightingManager : MonoBehaviour
     [SerializeField, Range(0f, 1f)]
     private float stormSkyExposureMultiplier = 0.4f;
 
+    [Header("Reflection Settings")]
+    [SerializeField] private AnimationCurve reflectionIntensityCurve;
+
+    [SerializeField, Range(0f, 1f)]
+    private float stormReflectionMultiplier = 0.3f;
     private void Update()
     {
         UpdateSunRotation();
         UpdateSunIntensity();
         UpdateSunColor();
         UpdateAmbientLighting();
+        UpdateEnvironmentReflections();
         UpdateSkybox();
         UpdateFogColor();
     }
@@ -83,5 +89,11 @@ public class LightingManager : MonoBehaviour
     {
         Color fogColor = fogColorGradient.Evaluate(dayNightCycle.DayProgress);
         RenderSettings.fogColor = fogColor;
+    }
+    private void UpdateEnvironmentReflections()
+    {
+        float currentReflectionIntensity = reflectionIntensityCurve.Evaluate(dayNightCycle.DayProgress);
+        float weatherMultiplier = Mathf.Lerp(1f,stormReflectionMultiplier,weatherManager.WeatherIntensity);
+        RenderSettings.reflectionIntensity = currentReflectionIntensity * weatherMultiplier;
     }
 }

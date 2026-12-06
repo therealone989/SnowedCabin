@@ -16,9 +16,11 @@ public class DayNightCycle : MonoBehaviour
     private float elapsedTime;
     private float dayProgress;
     private float currentHour;
-
+    private int currentDay = 1;
     public float DayProgress => dayProgress;
     public float CurrentHour => currentHour;
+
+    public int CurrentDay => currentDay;
 
     private void Awake()
     {
