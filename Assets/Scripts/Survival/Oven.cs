@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Audio;
 
 public class Oven : MonoBehaviour, IInteractable
 {
@@ -6,6 +7,8 @@ public class Oven : MonoBehaviour, IInteractable
 
     [SerializeField] private GameObject[] woodLogs;
     // Feuer Partikel? XD
+    [SerializeField] AudioClip fireSound;
+    [SerializeField] AudioSource audioSource;
 
     [SerializeField] private PlayerInventory playerInventory;
     [SerializeField] private PlayerWarmth playerWarmth;
@@ -51,6 +54,10 @@ public class Oven : MonoBehaviour, IInteractable
             woodLogs[i].SetActive(i < currentLogs);
         }
 
+        if(!audioSource.isPlaying)
+        {
+            audioSource.PlayOneShot(fireSound);
+        }
         // Feuereffekt aktivieren je nach IsBurning
 
         playerWarmth.SetHeated(IsBurning);
@@ -66,6 +73,7 @@ public class Oven : MonoBehaviour, IInteractable
         }
         else
         {
+            audioSource.Stop();
             remainingBurningTime = 0f;
         }
 
@@ -74,6 +82,7 @@ public class Oven : MonoBehaviour, IInteractable
 
     public void Extinguish()
     {
+        audioSource.Stop();
         currentLogs = 0;
         remainingBurningTime = 0;
         UpdateVisuals();
