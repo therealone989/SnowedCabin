@@ -6,10 +6,14 @@ public class PlayerInteraction : MonoBehaviour
     [SerializeField] private Camera playerCamera;
     [SerializeField] private float interactDistance = 3f;
     [SerializeField] private InputActionReference interactReference;
+    [SerializeField] private PlayerRepair playerRepair;
 
-
+    private IInteractable currentInteractable;
     void Update()
     {
+        UpdateTarget();
+        
+        playerRepair.UpdateRepair(interactReference.action.IsPressed());
         if(interactReference.action.WasPressedThisFrame())
         {
             TryInteract();
@@ -25,20 +29,33 @@ public class PlayerInteraction : MonoBehaviour
     private void OnDisable()
     {
         interactReference.action.Disable();
+        
+        currentInteractable = null;
+        playerRepair.SetTarget(null);
+        playerRepair.CancelRepair();
     }
 
     private void TryInteract()
     {
-        Ray ray = new Ray(playerCamera.transform.position, playerCamera.transform.forward);
-
-        if(Physics.Raycast(ray, out RaycastHit hit, interactDistance))
+        if (currentInteractable != null)
         {
-            IInteractable interactable = hit.collider.GetComponentInParent<IInteractable>();
-
-            if(interactable != null)
-            {
-                interactable.Interact();
-            }
+            currentInteractable.Interact();
+        }
+    }
+    
+    private void UpdateTarget()
+    {
+        Ray ray = new Ray(playerCamera.transform.position, playerCamera.transform.forward);
+        if (Physics.Raycast(ray, out RaycastHit hit, interactDistance))
+        {
+            currentInteractable = hit.collider.GetComponentInParent<IInteractable>();
+            Repairable repairable = hit.collider.GetComponentInParent<Repairable>();
+            playerRepair.SetTarget(repairable);
+        }
+        else
+        {
+            currentInteractable = null;
+            playerRepair.SetTarget(null);
         }
     }
 }
