@@ -1089,8 +1089,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 5, y: 1, z: 5}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 10, y: 2, z: 10}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -3816,7 +3816,7 @@ MonoBehaviour:
   fadeDuration: 2
   sleepDuration: 1
   heatedSleepRecovery: 100
-  coldSleepRecovery: 25
+  coldSleepRecovery: 50
 --- !u!4 &1623872928
 Transform:
   m_ObjectHideFlags: 0
@@ -9334,9 +9334,21 @@ PrefabInstance:
       value: Player
       objectReference: {fileID: 0}
     - target: {fileID: 6567235468152607628, guid: 96dff1815d0b89e40853eba8ddefcd6c, type: 3}
+      propertyPath: insideLossRate
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6567235468152607628, guid: 96dff1815d0b89e40853eba8ddefcd6c, type: 3}
       propertyPath: weatherManager
       value: 
       objectReference: {fileID: 2078281971}
+    - target: {fileID: 6567235468152607628, guid: 96dff1815d0b89e40853eba8ddefcd6c, type: 3}
+      propertyPath: cabinInsulation
+      value: 
+      objectReference: {fileID: 4231759215661514526}
+    - target: {fileID: 6567235468152607628, guid: 96dff1815d0b89e40853eba8ddefcd6c, type: 3}
+      propertyPath: outsideLossRate
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6699097113157891275, guid: 96dff1815d0b89e40853eba8ddefcd6c, type: 3}
       propertyPath: playerRepair
       value: 
@@ -10535,6 +10547,8 @@ GameObject:
   - component: {fileID: 19831362498007299}
   - component: {fileID: 3818875224006737982}
   - component: {fileID: 6126627826670356178}
+  - component: {fileID: 6126627826670356179}
+  - component: {fileID: 6126627826670356180}
   m_Layer: 3
   m_Name: Fenster7
   m_TagString: Untagged
@@ -10601,6 +10615,8 @@ GameObject:
   - component: {fileID: 2279028118584036410}
   - component: {fileID: 798315911129198713}
   - component: {fileID: 2279028118584036411}
+  - component: {fileID: 2279028118584036412}
+  - component: {fileID: 2279028118584036413}
   m_Layer: 3
   m_Name: Fenster4
   m_TagString: Untagged
@@ -10645,6 +10661,37 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.796876, y: 1.684844, z: 0.49893945}
   m_Center: {x: -0.0019601285, y: -0.0031820536, z: -0.008240961}
+--- !u!114 &2279028118584036412
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2095795325842905911}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb6dd83ee5fcdbe4e9b778fb6c834432, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  objectName: Window
+  requiredScrap: 5
+  startCondition: 100
+  repairTimePerScrap: 1
+  repairClip: {fileID: 8300000, guid: 8cf38f41ad0eaba46bcc1282d89b60a1, type: 3}
+--- !u!114 &2279028118584036413
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2095795325842905911}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f07b5708dd2ed15428c661416d3bf2a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  weatherManager: {fileID: 2078281971}
+  maxDecayRate: 1
 --- !u!23 &2320739872469138497
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -10703,6 +10750,8 @@ GameObject:
   - component: {fileID: 5147798563196700647}
   - component: {fileID: 2029899139280734343}
   - component: {fileID: 5147798563196700648}
+  - component: {fileID: 5147798563196700649}
+  - component: {fileID: 5147798563196700650}
   m_Layer: 3
   m_Name: Fenster3
   m_TagString: Untagged
@@ -10746,6 +10795,7 @@ GameObject:
   - component: {fileID: 4231759215661514523}
   - component: {fileID: 4231759215661514522}
   - component: {fileID: 4231759215661514525}
+  - component: {fileID: 4231759215661514526}
   m_Layer: 3
   m_Name: "MainH\xFCtte_Finished"
   m_TagString: Untagged
@@ -11002,6 +11052,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e11bfe0b38e0cee47b7efbe7955760c6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &4231759215661514526
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3598915109437384099}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d6c9db6ad4e99e46aa4248177e7d33e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  windows:
+  - {fileID: 6508576736568060608}
+  - {fileID: 8440686168762798245}
+  - {fileID: 5147798563196700649}
+  - {fileID: 2279028118584036412}
+  - {fileID: 7353086783776458021}
+  - {fileID: 8434336684910458939}
+  - {fileID: 6126627826670356179}
+  weatherManager: {fileID: 2078281971}
 --- !u!4 &4409342889946113129
 Transform:
   m_ObjectHideFlags: 0
@@ -11144,6 +11215,37 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.7968761, y: 1.684844, z: 0.49893945}
   m_Center: {x: -0.0038129687, y: -0.0031820536, z: -0.008240961}
+--- !u!114 &5147798563196700649
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2927692159478018501}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb6dd83ee5fcdbe4e9b778fb6c834432, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  objectName: Window
+  requiredScrap: 5
+  startCondition: 100
+  repairTimePerScrap: 1
+  repairClip: {fileID: 8300000, guid: 8cf38f41ad0eaba46bcc1282d89b60a1, type: 3}
+--- !u!114 &5147798563196700650
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2927692159478018501}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f07b5708dd2ed15428c661416d3bf2a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  weatherManager: {fileID: 2078281971}
+  maxDecayRate: 1
 --- !u!33 &5542383936385932464
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -11209,6 +11311,37 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.796876, y: 1.684844, z: 0.49893945}
   m_Center: {x: -0.0061058104, y: -0.0031820536, z: -0.014961757}
+--- !u!114 &6126627826670356179
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1436318942107046804}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb6dd83ee5fcdbe4e9b778fb6c834432, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  objectName: Window
+  requiredScrap: 5
+  startCondition: 100
+  repairTimePerScrap: 1
+  repairClip: {fileID: 8300000, guid: 8cf38f41ad0eaba46bcc1282d89b60a1, type: 3}
+--- !u!114 &6126627826670356180
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1436318942107046804}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f07b5708dd2ed15428c661416d3bf2a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  weatherManager: {fileID: 2078281971}
+  maxDecayRate: 1
 --- !u!1 &6199645645263474544
 GameObject:
   m_ObjectHideFlags: 0
@@ -11221,6 +11354,8 @@ GameObject:
   - component: {fileID: 2237777195350750983}
   - component: {fileID: 7353086783776458019}
   - component: {fileID: 7353086783776458020}
+  - component: {fileID: 7353086783776458021}
+  - component: {fileID: 7353086783776458022}
   m_Layer: 3
   m_Name: Fenster5
   m_TagString: Untagged
@@ -11575,6 +11710,37 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.4989394, y: 1.684844, z: 1.796876}
   m_Center: {x: 0.03245482, y: -0.0031820536, z: -0.00780043}
+--- !u!114 &7353086783776458021
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6199645645263474544}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb6dd83ee5fcdbe4e9b778fb6c834432, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  objectName: Window
+  requiredScrap: 5
+  startCondition: 100
+  repairTimePerScrap: 1
+  repairClip: {fileID: 8300000, guid: 8cf38f41ad0eaba46bcc1282d89b60a1, type: 3}
+--- !u!114 &7353086783776458022
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6199645645263474544}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f07b5708dd2ed15428c661416d3bf2a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  weatherManager: {fileID: 2078281971}
+  maxDecayRate: 1
 --- !u!23 &7681585665302845896
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -12153,6 +12319,8 @@ GameObject:
   - component: {fileID: 5542383936385932464}
   - component: {fileID: 5097627683761180331}
   - component: {fileID: 8434336684910458938}
+  - component: {fileID: 8434336684910458939}
+  - component: {fileID: 8434336684910458940}
   m_Layer: 3
   m_Name: Fenster6
   m_TagString: Untagged
@@ -12181,6 +12349,37 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.796876, y: 1.684844, z: 0.76853794}
   m_Center: {x: -0.006105423, y: -0.0031820536, z: -0.14976099}
+--- !u!114 &8434336684910458939
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8434336684910458937}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb6dd83ee5fcdbe4e9b778fb6c834432, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  objectName: Window
+  requiredScrap: 5
+  startCondition: 100
+  repairTimePerScrap: 1
+  repairClip: {fileID: 8300000, guid: 8cf38f41ad0eaba46bcc1282d89b60a1, type: 3}
+--- !u!114 &8434336684910458940
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8434336684910458937}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f07b5708dd2ed15428c661416d3bf2a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  weatherManager: {fileID: 2078281971}
+  maxDecayRate: 1
 --- !u!1 &8440686168762798243
 GameObject:
   m_ObjectHideFlags: 0

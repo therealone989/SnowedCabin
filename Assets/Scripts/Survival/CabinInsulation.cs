@@ -8,6 +8,7 @@ public class CabinInsulation : MonoBehaviour
 
     public float CurrentInsulation => CalculateInsulation();
 
+    public float HeatLeak => CalculateInsulation();
     private float CalculateInsulation()
     {
         if (windows == null || windows.Length == 0)
@@ -34,5 +35,13 @@ public class CabinInsulation : MonoBehaviour
         float conditionPercentage = overallCondition / 100f;
 
         return conditionPercentage;
+    }
+
+    private float CalculateHeatLeak()
+    {
+        float currentHeatLeak = 1f - CurrentInsulation;
+        float weatherFactor = Mathf.Lerp(0.25f, 1f, weatherManager.WeatherIntensity);
+        float heatLeak = currentHeatLeak * weatherFactor;
+        return heatLeak;
     }
 }

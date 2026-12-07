@@ -16,6 +16,15 @@ public class PlayerWarmth : MonoBehaviour
     [Header("Weather Settings")]
     [SerializeField] private WeatherManager weatherManager;
     [SerializeField, Min(1f)] private float maxColdMultiplier = 3f;
+    
+    [Header("Insulation Settings")]
+    [SerializeField] private CabinInsulation cabinInsulation;
+
+    [SerializeField, Min(1f)]
+    private float maxInsideLossMultiplier = 5f;
+
+    [SerializeField, Range(0f, 1f)]
+    private float minWarmthGainMultiplier = 0.15f;
 
     private float coldDamageTimer;
     private bool isPaused;
@@ -40,10 +49,10 @@ public class PlayerWarmth : MonoBehaviour
         }
         if (isInside && isHeated)
         {
-            ChangeWarmth(warmthGainRate * Time.deltaTime);
+            ChangeWarmth(warmthGainRate * GetWarmthGainMultiplier() * Time.deltaTime);
         } else if(isInside)
         {
-            ChangeWarmth(-insideLossRate * Time.deltaTime);
+            ChangeWarmth(-insideLossRate * GetInsideColdMultiplier() * Time.deltaTime);
         } else
         {
             ChangeWarmth((GetOutsideColdMultiplier() * -outsideLossRate)  * Time.deltaTime);
@@ -101,5 +110,15 @@ public class PlayerWarmth : MonoBehaviour
     public void SetPaused(bool paused)
     {
         isPaused = paused;
+    }
+
+    private float GetInsideColdMultiplier()
+    {
+        return Mathf.Lerp(1f,maxInsideLossMultiplier, cabinInsulation.HeatLeak);
+    }
+
+    private float GetWarmthGainMultiplier()
+    {
+        return Mathf.Lerp(1f, minWarmthGainMultiplier, cabinInsulation.HeatLeak);
     }
 }
