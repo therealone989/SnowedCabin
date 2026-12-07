@@ -6,7 +6,9 @@ public class PlayerRepair : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] private PlayerInventory playerInventory;
-
+    [SerializeField] private AudioSource repairSound;
+    
+    
     private Repairable currentTarget;
     private float repairTimer;
     private bool isRepairing;
@@ -28,6 +30,10 @@ public class PlayerRepair : MonoBehaviour
     {
         repairTimer = 0f;
         isRepairing = false;
+        if (repairSound.isPlaying)
+        {
+            repairSound.Stop();
+        }
     }
 
     private bool CanRepair()
@@ -45,6 +51,7 @@ public class PlayerRepair : MonoBehaviour
         return playerInventory.HasRessource(RessourceType.Scrap, 1);
     }
 
+    // ReSharper disable Unity.PerformanceAnalysis
     public void UpdateRepair(bool isHoldingInteract)
     {
         if (!isHoldingInteract || !CanRepair())
@@ -55,6 +62,11 @@ public class PlayerRepair : MonoBehaviour
         isRepairing = true;
         repairTimer += Time.deltaTime;
 
+        if (!repairSound.isPlaying && currentTarget.RepairClip != null)
+        {
+            repairSound.clip = currentTarget.RepairClip;
+            repairSound.Play();
+        }
         if (repairTimer >= currentTarget.RepairTimePerScrap)
         {
 

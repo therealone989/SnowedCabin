@@ -14,6 +14,11 @@ public class Repairable : MonoBehaviour
 
     [SerializeField, Min(0.1f)]
     private float repairTimePerScrap = 1f;
+    
+    [Header("Audio Settings")]
+    [SerializeField] private AudioClip repairClip;
+
+    public AudioClip RepairClip => repairClip;
 
     private float currentCondition;
 
