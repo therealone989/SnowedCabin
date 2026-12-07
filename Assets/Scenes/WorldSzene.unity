@@ -10808,6 +10808,10 @@ PrefabInstance:
       propertyPath: dayNightCycle
       value: 
       objectReference: {fileID: 2078281972}
+    - target: {fileID: 5797268946890253476, guid: a9c5a1e83f135d841885ac0e200b5756, type: 3}
+      propertyPath: playerInventory
+      value: 
+      objectReference: {fileID: 711656799}
     - target: {fileID: 6683077631026197044, guid: a9c5a1e83f135d841885ac0e200b5756, type: 3}
       propertyPath: playerWarmth
       value: 
