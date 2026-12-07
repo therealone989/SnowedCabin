@@ -61,13 +61,35 @@ public class PlayerRepair : MonoBehaviour
             if (currentTarget.TryRepair(playerInventory))
             {
                 repairTimer = 0f;
-                isRepairing = false;
             }
             else
             {
                 CancelRepair();
             }
             
+        }
+    }
+
+    public float DisplayedCondition
+    {
+        get
+        {
+            if (currentTarget == null)
+            {
+                return 0f;
+            }
+            
+            float condition = currentTarget.CurrentCondition;
+
+            if (!isRepairing)
+            {
+                return condition;
+            }
+            
+            float progress = Mathf.Clamp01(repairTimer / currentTarget.RepairTimePerScrap);
+            
+            float repairAmount = Mathf.Min(currentTarget.ConditionPerScrap,100f - condition);
+            return condition + repairAmount * progress;
         }
     }
 }
