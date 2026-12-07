@@ -3813,10 +3813,12 @@ MonoBehaviour:
   - {fileID: 0}
   playerWarmth: {fileID: 711656797}
   oven: {fileID: 1064870266}
+  cabinInsulation: {fileID: 4231759215661514526}
   fadeDuration: 2
   sleepDuration: 1
   heatedSleepRecovery: 100
   coldSleepRecovery: 50
+  minSleepRecoveryMultiplier: 0.2
 --- !u!4 &1623872928
 Transform:
   m_ObjectHideFlags: 0
@@ -9335,7 +9337,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6567235468152607628, guid: 96dff1815d0b89e40853eba8ddefcd6c, type: 3}
       propertyPath: insideLossRate
-      value: 0.5
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6567235468152607628, guid: 96dff1815d0b89e40853eba8ddefcd6c, type: 3}
+      propertyPath: warmthGainRate
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 6567235468152607628, guid: 96dff1815d0b89e40853eba8ddefcd6c, type: 3}
       propertyPath: weatherManager
@@ -9347,7 +9353,7 @@ PrefabInstance:
       objectReference: {fileID: 4231759215661514526}
     - target: {fileID: 6567235468152607628, guid: 96dff1815d0b89e40853eba8ddefcd6c, type: 3}
       propertyPath: outsideLossRate
-      value: 1
+      value: 0.6
       objectReference: {fileID: 0}
     - target: {fileID: 6699097113157891275, guid: 96dff1815d0b89e40853eba8ddefcd6c, type: 3}
       propertyPath: playerRepair
@@ -10655,12 +10661,12 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.796876, y: 1.684844, z: 0.49893945}
-  m_Center: {x: -0.0019601285, y: -0.0031820536, z: -0.008240961}
+  m_Size: {x: 1.796876, y: 1.684844, z: 0.64450836}
+  m_Center: {x: -0.0019601583, y: -0.0031820536, z: 0.3844223}
 --- !u!114 &2279028118584036412
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10691,7 +10697,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   weatherManager: {fileID: 2078281971}
-  maxDecayRate: 1
+  maxDecayRate: 0.1
 --- !u!23 &2320739872469138497
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -10775,7 +10781,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6065108966110450707}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: 1, w: -6.123234e-17}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 12.015583, y: 1.7675085, z: 21.705671}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -11025,8 +11031,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 21.636677, y: 7.6101255, z: 26.568373}
-  m_Center: {x: 7.0582333, y: 3.3050628, z: -3.9842272}
+  m_Size: {x: 20.46658, y: 7.6101255, z: 26.568373}
+  m_Center: {x: 6.4731846, y: 3.3050628, z: -3.9842272}
 --- !u!114 &4231759215661514524
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11209,12 +11215,12 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.7968761, y: 1.684844, z: 0.49893945}
-  m_Center: {x: -0.0038129687, y: -0.0031820536, z: -0.008240961}
+  m_Size: {x: 1.7968761, y: 1.684844, z: 0.6172371}
+  m_Center: {x: -0.0038129687, y: -0.0031820536, z: 0.46336365}
 --- !u!114 &5147798563196700649
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11245,7 +11251,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   weatherManager: {fileID: 2078281971}
-  maxDecayRate: 1
+  maxDecayRate: 0.1
 --- !u!33 &5542383936385932464
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -11305,12 +11311,12 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.796876, y: 1.684844, z: 0.49893945}
-  m_Center: {x: -0.0061058104, y: -0.0031820536, z: -0.014961757}
+  m_Size: {x: 1.796876, y: 1.684844, z: 0.6313839}
+  m_Center: {x: -0.0061057806, y: -0.0031820536, z: -0.33267832}
 --- !u!114 &6126627826670356179
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11341,7 +11347,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   weatherManager: {fileID: 2078281971}
-  maxDecayRate: 1
+  maxDecayRate: 0.1
 --- !u!1 &6199645645263474544
 GameObject:
   m_ObjectHideFlags: 0
@@ -11398,8 +11404,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.8108338, y: 1.6848439, z: 1.796876}
-  m_Center: {x: 0.17090851, y: -0.0031820536, z: -0.002525866}
+  m_Size: {x: 1.0912313, y: 1.6848439, z: 1.796876}
+  m_Center: {x: 0.030709743, y: -0.0031820536, z: -0.002525866}
 --- !u!114 &6508576736568060608
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11430,7 +11436,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   weatherManager: {fileID: 2078281971}
-  maxDecayRate: 1
+  maxDecayRate: 0.1
 --- !u!1 &6513984638010790836
 GameObject:
   m_ObjectHideFlags: 0
@@ -11704,12 +11710,12 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.4989394, y: 1.684844, z: 1.796876}
-  m_Center: {x: 0.03245482, y: -0.0031820536, z: -0.00780043}
+  m_Size: {x: 0.94496727, y: 1.684844, z: 1.796876}
+  m_Center: {x: -0.46433353, y: -0.0031820536, z: -0.00780046}
 --- !u!114 &7353086783776458021
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11740,7 +11746,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   weatherManager: {fileID: 2078281971}
-  maxDecayRate: 1
+  maxDecayRate: 0.1
 --- !u!23 &7681585665302845896
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -12343,12 +12349,12 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.796876, y: 1.684844, z: 0.76853794}
-  m_Center: {x: -0.006105423, y: -0.0031820536, z: -0.14976099}
+  m_Size: {x: 1.796876, y: 1.684844, z: 0.9033115}
+  m_Center: {x: -0.006105423, y: -0.0031820536, z: -0.5726117}
 --- !u!114 &8434336684910458939
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12379,7 +12385,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   weatherManager: {fileID: 2078281971}
-  maxDecayRate: 1
+  maxDecayRate: 0.1
 --- !u!1 &8440686168762798243
 GameObject:
   m_ObjectHideFlags: 0
@@ -12452,7 +12458,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   weatherManager: {fileID: 2078281971}
-  maxDecayRate: 1
+  maxDecayRate: 0.1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

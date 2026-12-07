@@ -10,7 +10,7 @@ public class SleepManager : MonoBehaviour
     [SerializeField] private MonoBehaviour[] playerControlScripts;
     [SerializeField] private PlayerWarmth playerWarmth;
     [SerializeField] private Oven oven;
-
+    [SerializeField] private CabinInsulation cabinInsulation;
     [Header("Sleep Settings")]
     [SerializeField] private float fadeDuration = 2f;
     [SerializeField] private float sleepDuration = 1f;
@@ -18,7 +18,8 @@ public class SleepManager : MonoBehaviour
     [Header("Warmth Recovery")]
     [SerializeField] private float heatedSleepRecovery = 100f;
     [SerializeField] private float coldSleepRecovery = 25f;
-
+    [SerializeField, Range(0f, 1f)]
+    private float minSleepRecoveryMultiplier = 0.2f;
     private bool isSleeping;
 
     public bool IsSleeping => isSleeping;
@@ -43,21 +44,23 @@ public class SleepManager : MonoBehaviour
         }
     }
 
-    private void RestoreWarmth(bool wasOvenBurning)
+    private void RestoreWarmth(bool wasOvenBurning, float heatLeak)
     {
+        float recoveryMultiplier = Mathf.Lerp(1f, minSleepRecoveryMultiplier, heatLeak);
         if (wasOvenBurning)
         {
-            playerWarmth.ChangeWarmth(heatedSleepRecovery);
+            playerWarmth.ChangeWarmth(heatedSleepRecovery * recoveryMultiplier);
         }
         else
         {
-            playerWarmth.ChangeWarmth(coldSleepRecovery);
+            playerWarmth.ChangeWarmth(coldSleepRecovery * recoveryMultiplier);
         }
     }
 
     private IEnumerator SleepRoutine()
     {
         bool wasOvenBurning = oven.IsBurning;
+        float heatLeak = cabinInsulation.HeatLeak;
         isSleeping = true;
         dayNightCycle.SetPaused(true);
         playerWarmth.SetPaused(true);
@@ -71,7 +74,7 @@ public class SleepManager : MonoBehaviour
         yield return audioFade;
 
         dayNightCycle.NextDay();
-        RestoreWarmth(wasOvenBurning);
+        RestoreWarmth(wasOvenBurning, heatLeak);
         oven.Extinguish();
         yield return new WaitForSecondsRealtime(sleepDuration);
 
