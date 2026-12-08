@@ -18,6 +18,9 @@ public class Repairable : MonoBehaviour
     [Header("Audio Settings")]
     [SerializeField] private AudioClip repairClip;
 
+    [SerializeField] private bool hideUIWhenRepaired;
+
+    public bool HideUIWhenRepaired => hideUIWhenRepaired;
     public AudioClip RepairClip => repairClip;
 
     private float currentCondition;

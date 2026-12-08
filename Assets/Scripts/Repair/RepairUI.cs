@@ -18,7 +18,8 @@ public class RepairUI : MonoBehaviour
     private void LateUpdate()
     {
         Repairable target = playerRepair.CurrentTarget;
-        if (target == null)
+        if (target == null ||
+            (target.IsFullyRepaired && target.HideUIWhenRepaired))
         {
             repairPanel.SetActive(false);
             return;

@@ -9,15 +9,19 @@ public class PlayerInteraction : MonoBehaviour
     [SerializeField] private PlayerRepair playerRepair;
 
     private IInteractable currentInteractable;
-    void Update()
+    private void Update()
     {
         UpdateTarget();
-        
+
+        Repairable target = playerRepair.CurrentTarget;
+
+        bool canInteract = target == null || target.IsFullyRepaired;
+
         playerRepair.UpdateRepair(interactReference.action.IsPressed());
-        if(interactReference.action.WasPressedThisFrame())
+
+        if (canInteract && interactReference.action.WasPressedThisFrame())
         {
             TryInteract();
-            
         }
     }
 
