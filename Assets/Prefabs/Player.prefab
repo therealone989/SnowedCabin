@@ -12,13 +12,12 @@ GameObject:
   - component: {fileID: 8704605070013601336}
   - component: {fileID: 9091783950166172511}
   - component: {fileID: 815957023389778834}
-  - component: {fileID: 7574512011364863661}
-  - component: {fileID: 7313506447447517939}
-  - component: {fileID: 2247492957101942722}
   - component: {fileID: 6699097113157891275}
+  - component: {fileID: 7313506447447517939}
+  - component: {fileID: 7574512011364863661}
+  - component: {fileID: 2247492957101942722}
   - component: {fileID: 6567235468152607628}
   - component: {fileID: 8091690845365206941}
-  - component: {fileID: 121495904847780139}
   - component: {fileID: 1248279360516025302}
   - component: {fileID: 346336940654471855}
   m_Layer: 0
@@ -122,6 +121,37 @@ CharacterController:
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &6699097113157891275
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3066415019454339272}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2c41a8b30574534e941623b9442235b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerCamera: {fileID: 4353599529822936628}
+  interactDistance: 3
+  interactReference: {fileID: 1781555164194001046, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  playerRepair: {fileID: 0}
+--- !u!114 &7313506447447517939
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3066415019454339272}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59ff5e85751c67d45a9ad76dff406b3c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cameraTransform: {fileID: 5427552027027229016}
+  lookAction: {fileID: -5630151704836100654, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  lookSensibility: 0.1
 --- !u!114 &7574512011364863661
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -142,21 +172,6 @@ MonoBehaviour:
   sprintSpeed: 8
   jumpHeight: 1.5
   gravity: -20
---- !u!114 &7313506447447517939
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3066415019454339272}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 59ff5e85751c67d45a9ad76dff406b3c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  cameraTransform: {fileID: 5427552027027229016}
-  lookAction: {fileID: -5630151704836100654, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  lookSensibility: 0.1
 --- !u!114 &2247492957101942722
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -169,21 +184,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6c12951605e443944a2af00f4b8b2ad7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &6699097113157891275
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3066415019454339272}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a2c41a8b30574534e941623b9442235b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  playerCamera: {fileID: 4353599529822936628}
-  interactDistance: 3
-  interactReference: {fileID: 1781555164194001046, guid: 052faaac586de48259a63d0c4782560b, type: 3}
 --- !u!114 &6567235468152607628
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -205,6 +205,9 @@ MonoBehaviour:
   coldDamageInterval: 1.5
   weatherManager: {fileID: 0}
   maxColdMultiplier: 3
+  cabinInsulation: {fileID: 0}
+  maxInsideLossMultiplier: 5
+  minWarmthGainMultiplier: 0.15
 --- !u!114 &8091690845365206941
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -218,24 +221,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxHealth: 100
---- !u!114 &121495904847780139
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3066415019454339272}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f3b514c95e1dcfd4ebdb92e0d4cc9ddf, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  playerHealth: {fileID: 8091690845365206941}
-  deathCanvas: {fileID: 0}
-  playerControls:
-  - {fileID: 6699097113157891275}
-  - {fileID: 7313506447447517939}
-  - {fileID: 7574512011364863661}
 --- !u!114 &1248279360516025302
 MonoBehaviour:
   m_ObjectHideFlags: 0

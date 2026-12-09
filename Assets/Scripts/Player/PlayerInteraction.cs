@@ -9,6 +9,7 @@ public class PlayerInteraction : MonoBehaviour
     [SerializeField] private PlayerRepair playerRepair;
 
     private IInteractable currentInteractable;
+    public IInteractable CurrentInteractable => currentInteractable;
     private void Update()
     {
         UpdateTarget();

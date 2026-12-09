@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.Audio;
 
-public class Oven : MonoBehaviour, IInteractable
+public class Oven : MonoBehaviour, IInteractable, IInteractionPrompt
 {
     [SerializeField] private float burnTimePerLog = 30f;
 
@@ -13,6 +13,8 @@ public class Oven : MonoBehaviour, IInteractable
     [SerializeField] private PlayerInventory playerInventory;
     [SerializeField] private PlayerWarmth playerWarmth;
 
+    public string InteractionName => $"Oven ({currentLogs}/{woodLogs.Length})";
+    
     private int currentLogs = 0;
     private float remainingBurningTime;
 
@@ -86,5 +88,18 @@ public class Oven : MonoBehaviour, IInteractable
         currentLogs = 0;
         remainingBurningTime = 0;
         UpdateVisuals();
+    }
+    public string InteractionPrompt
+    {
+        get
+        {
+            if (currentLogs >= woodLogs.Length)
+                return "Oven is full";
+
+            if (playerInventory.Wood == 0)
+                return "Not enough wood";
+
+            return "Add Wood";
+        }
     }
 }

@@ -1,9 +1,14 @@
 using UnityEngine;
 
-public class Bed : MonoBehaviour, IInteractable
+public class Bed : MonoBehaviour, IInteractable, IInteractionPrompt
 {
     [SerializeField] private DayNightCycle dayNightCycle;
     [SerializeField] private SleepManager sleepManager;
+    public string InteractionName => "Bed";
+
+    public string InteractionPrompt => dayNightCycle.IsDayFinished
+        ? "Sleep"
+        : "It's too early to sleep";
     public void Interact()
     {
         if (dayNightCycle.IsDayFinished)

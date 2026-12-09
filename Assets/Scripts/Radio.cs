@@ -3,7 +3,7 @@ using UnityEngine;
 
 [RequireComponent(typeof(Repairable))]
 [RequireComponent(typeof(AudioSource))]
-public class Radio : MonoBehaviour, IInteractable
+public class Radio : MonoBehaviour, IInteractable, IInteractionPrompt
 {
     [Header("Music Settings")]
     [SerializeField] private AudioClip[] songs;
@@ -14,6 +14,8 @@ public class Radio : MonoBehaviour, IInteractable
     private int currentSongIndex = 0;
     private bool isOn;
 
+    public string InteractionName => "Radio";
+    public string InteractionPrompt => isOn ? "Turn off" : "Turn on";
     private void Awake()
     {
         audioSource = GetComponent<AudioSource>();
