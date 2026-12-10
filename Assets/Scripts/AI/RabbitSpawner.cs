@@ -1,6 +1,9 @@
+using System;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.AI;
+using Random = UnityEngine.Random;
 
 public class RabbitSpawner : MonoBehaviour
 {
@@ -22,6 +25,30 @@ public class RabbitSpawner : MonoBehaviour
     
     private List<RabbitAI> activeRabbits = new List<RabbitAI>();
     private float spawnTimer;
+
+    private void Start()
+    {
+        spawnTimer = spawnInterval;
+    }
+
+    private void Update()
+    {
+        spawnTimer -= Time.deltaTime;
+
+        if (spawnTimer > 0f)
+        {
+            return;
+        }
+
+        CleanUpRabbits();
+
+        if (activeRabbits.Count < maxRabbits)
+        {
+            SpawnRabbit();
+        }
+
+        spawnTimer = spawnInterval;
+    }
 
     private void CleanUpRabbits()
     {
@@ -75,6 +102,11 @@ public class RabbitSpawner : MonoBehaviour
 
     private void SpawnRabbit()
     {
-        
+        if (TryGetSpawnPosition(out Vector3 spawnPosition))
+        {
+            RabbitAI rabbit = Instantiate(rabbitPrefab, spawnPosition, Quaternion.identity);
+            rabbit.Initialize(player);
+            activeRabbits.Add(rabbit);
+        }
     }
 }
