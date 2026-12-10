@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 6179946352350519271}
   - component: {fileID: 9161183851790399950}
   - component: {fileID: 4411665349784939804}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: deadTree
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 6370632662582871035}
   - component: {fileID: 4231050128603105716}
   - component: {fileID: 1083867609950131201}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: PineTree
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -108,5 +108,5 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 9.037418, y: 12.966356, z: 8.966005}
-  m_Center: {x: -0.0066525936, y: 6.483178, z: -0.03346157}
+  m_Size: {x: 9.037418, y: 11.295037, z: 8.966005}
+  m_Center: {x: -0.0066524744, y: 7.3188376, z: -0.03346145}
