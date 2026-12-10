@@ -1,13 +1,13 @@
 using UnityEngine;
-
+using System;
 public class EnemyHealth : MonoBehaviour, IDamageable
 {
     [SerializeField] private float maxHealth = 100f;
-    
+    public float MaxHealth  => maxHealth;
     [Header("Death Settings")]
     [SerializeField] private ParticleSystem deathEffect;
     public float CurrentHealth { get; private set; }
-
+    public event Action <float, float> OnHealthChanged;
     private void Awake()
     {
         CurrentHealth = maxHealth;
@@ -20,7 +20,9 @@ public class EnemyHealth : MonoBehaviour, IDamageable
         CurrentHealth = Mathf.Max(
             0f, CurrentHealth - amount
         );
-
+        
+        CurrentHealth = Mathf.Max(0f,CurrentHealth - amount);
+        OnHealthChanged?.Invoke(CurrentHealth, maxHealth);
         Debug.Log("Enemy Health: " + CurrentHealth);
 
         if (CurrentHealth <= 0f)
