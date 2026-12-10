@@ -3,7 +3,9 @@ using UnityEngine;
 public class EnemyHealth : MonoBehaviour, IDamageable
 {
     [SerializeField] private float maxHealth = 100f;
-
+    
+    [Header("Death Settings")]
+    [SerializeField] private ParticleSystem deathEffect;
     public float CurrentHealth { get; private set; }
 
     private void Awake()
@@ -29,6 +31,10 @@ public class EnemyHealth : MonoBehaviour, IDamageable
 
     private void Die()
     {
+        if (deathEffect != null)
+        {
+            Instantiate(deathEffect, transform.position, Quaternion.identity);
+        }
         Destroy(gameObject);
     }
 }

@@ -54,7 +54,7 @@ public class AxeAttack : MonoBehaviour
 
         if (Physics.SphereCast(ray, attackRadius, out RaycastHit hit, attackRange, attackLayers, QueryTriggerInteraction.Ignore))
         {
-            IDamageable target = hit.collider.GetComponent<IDamageable>();
+            IDamageable target = hit.collider.GetComponentInParent<IDamageable>();
 
             if (target != null) {
                 target.TakeDamage(damage);
