@@ -119,6 +119,33 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!114 &48139150 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3805810530519170697, guid: 8a637ff30a3400e4e86dadd1479db600, type: 3}
+  m_PrefabInstance: {fileID: 1388434298}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb6dd83ee5fcdbe4e9b778fb6c834432, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &62988979 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3805810530519170697, guid: 8a637ff30a3400e4e86dadd1479db600, type: 3}
+  m_PrefabInstance: {fileID: 258123734}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb6dd83ee5fcdbe4e9b778fb6c834432, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!1 &91475054 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2424255349048587481, guid: 9ffe9304af6d50049a637ae60dff9de3, type: 3}
+  m_PrefabInstance: {fileID: 1740206797}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &127365789
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -816,6 +843,28 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8a637ff30a3400e4e86dadd1479db600, type: 3}
+--- !u!114 &939166997 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3805810530519170697, guid: 8a637ff30a3400e4e86dadd1479db600, type: 3}
+  m_PrefabInstance: {fileID: 868617158}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb6dd83ee5fcdbe4e9b778fb6c834432, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &970817727 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3805810530519170697, guid: 8a637ff30a3400e4e86dadd1479db600, type: 3}
+  m_PrefabInstance: {fileID: 127365789}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb6dd83ee5fcdbe4e9b778fb6c834432, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1103297900
 GameObject:
   m_ObjectHideFlags: 0
@@ -1188,6 +1237,22 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9ffe9304af6d50049a637ae60dff9de3, type: 3}
+--- !u!1 &1355023600 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2424255349048587481, guid: 9ffe9304af6d50049a637ae60dff9de3, type: 3}
+  m_PrefabInstance: {fileID: 2058050061}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1383915136 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3805810530519170697, guid: 8a637ff30a3400e4e86dadd1479db600, type: 3}
+  m_PrefabInstance: {fileID: 1326342874}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb6dd83ee5fcdbe4e9b778fb6c834432, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &1388434298
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1249,6 +1314,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8a637ff30a3400e4e86dadd1479db600, type: 3}
+--- !u!114 &1447860741 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3805810530519170697, guid: 8a637ff30a3400e4e86dadd1479db600, type: 3}
+  m_PrefabInstance: {fileID: 841917927}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb6dd83ee5fcdbe4e9b778fb6c834432, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &1623205056
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1310,6 +1386,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8a637ff30a3400e4e86dadd1479db600, type: 3}
+--- !u!114 &1713792030 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3805810530519170697, guid: 8a637ff30a3400e4e86dadd1479db600, type: 3}
+  m_PrefabInstance: {fileID: 1623205056}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb6dd83ee5fcdbe4e9b778fb6c834432, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &1740206797
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6223,6 +6310,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1785598946 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2424255349048587481, guid: 9ffe9304af6d50049a637ae60dff9de3, type: 3}
+  m_PrefabInstance: {fileID: 1338862912}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1802176034
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6361,6 +6453,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f537a712d945b154c939f82c759d8b5d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1824575020 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4870946028924694719, guid: 29071f0e8e2a21f41a0e9f8a56196674, type: 3}
+  m_PrefabInstance: {fileID: 1802176034}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e24ddb03c3c90041b2c6143b0671e31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1001 &1837356095
@@ -6598,10 +6701,70 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2106301257771997970, guid: 1997058c886e5d44396f3f1792d9fcaa, type: 3}
+      propertyPath: weatherManager
+      value: 
+      objectReference: {fileID: 1802176035}
+    - target: {fileID: 2106301257771997970, guid: 1997058c886e5d44396f3f1792d9fcaa, type: 3}
+      propertyPath: 'windows.Array.data[0]'
+      value: 
+      objectReference: {fileID: 1447860741}
+    - target: {fileID: 2106301257771997970, guid: 1997058c886e5d44396f3f1792d9fcaa, type: 3}
+      propertyPath: 'windows.Array.data[1]'
+      value: 
+      objectReference: {fileID: 62988979}
+    - target: {fileID: 2106301257771997970, guid: 1997058c886e5d44396f3f1792d9fcaa, type: 3}
+      propertyPath: 'windows.Array.data[2]'
+      value: 
+      objectReference: {fileID: 939166997}
+    - target: {fileID: 2106301257771997970, guid: 1997058c886e5d44396f3f1792d9fcaa, type: 3}
+      propertyPath: 'windows.Array.data[3]'
+      value: 
+      objectReference: {fileID: 48139150}
+    - target: {fileID: 2106301257771997970, guid: 1997058c886e5d44396f3f1792d9fcaa, type: 3}
+      propertyPath: 'windows.Array.data[4]'
+      value: 
+      objectReference: {fileID: 970817727}
+    - target: {fileID: 2106301257771997970, guid: 1997058c886e5d44396f3f1792d9fcaa, type: 3}
+      propertyPath: 'windows.Array.data[5]'
+      value: 
+      objectReference: {fileID: 1383915136}
+    - target: {fileID: 2106301257771997970, guid: 1997058c886e5d44396f3f1792d9fcaa, type: 3}
+      propertyPath: 'windows.Array.data[6]'
+      value: 
+      objectReference: {fileID: 1713792030}
+    - target: {fileID: 2129221269195287769, guid: 1997058c886e5d44396f3f1792d9fcaa, type: 3}
+      propertyPath: sleepManager
+      value: 
+      objectReference: {fileID: 1824575020}
+    - target: {fileID: 2129221269195287769, guid: 1997058c886e5d44396f3f1792d9fcaa, type: 3}
+      propertyPath: dayNightCycle
+      value: 
+      objectReference: {fileID: 1868263488}
     - target: {fileID: 2236323217888780592, guid: 1997058c886e5d44396f3f1792d9fcaa, type: 3}
       propertyPath: m_Name
       value: "MainH\xFCtte_Finished"
       objectReference: {fileID: 0}
+    - target: {fileID: 3172262244188432931, guid: 1997058c886e5d44396f3f1792d9fcaa, type: 3}
+      propertyPath: playerWarmth
+      value: 
+      objectReference: {fileID: 711656797}
+    - target: {fileID: 3172262244188432931, guid: 1997058c886e5d44396f3f1792d9fcaa, type: 3}
+      propertyPath: playerInventory
+      value: 
+      objectReference: {fileID: 711656799}
+    - target: {fileID: 3172262244188432931, guid: 1997058c886e5d44396f3f1792d9fcaa, type: 3}
+      propertyPath: 'woodLogs.Array.data[0]'
+      value: 
+      objectReference: {fileID: 1355023600}
+    - target: {fileID: 3172262244188432931, guid: 1997058c886e5d44396f3f1792d9fcaa, type: 3}
+      propertyPath: 'woodLogs.Array.data[1]'
+      value: 
+      objectReference: {fileID: 91475054}
+    - target: {fileID: 3172262244188432931, guid: 1997058c886e5d44396f3f1792d9fcaa, type: 3}
+      propertyPath: 'woodLogs.Array.data[2]'
+      value: 
+      objectReference: {fileID: 1785598946}
     - target: {fileID: 7324688678585571758, guid: 1997058c886e5d44396f3f1792d9fcaa, type: 3}
       propertyPath: weatherManager
       value: 
