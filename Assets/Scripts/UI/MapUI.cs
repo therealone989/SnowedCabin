@@ -46,6 +46,14 @@ public class MapUI : MonoBehaviour
 
     private void Update()
     {
+        if (Time.timeScale == 0f)
+        {
+            if (isMapOpen)
+            {
+                ToggleMap();
+            }
+            return;
+        }
         if (mapReference.action.WasPressedThisFrame())
         {
             ToggleMap();

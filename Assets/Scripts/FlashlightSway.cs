@@ -37,6 +37,7 @@ public class FlashlightSway : MonoBehaviour
 
     private void LateUpdate()
     {
+        if (Time.timeScale == 0f) return;
         currentRotation = Quaternion.Slerp(currentRotation,playerCamera.rotation, rotationSpeed * Time.deltaTime);
         transform.rotation = currentRotation * CalculateBobbing();
     }

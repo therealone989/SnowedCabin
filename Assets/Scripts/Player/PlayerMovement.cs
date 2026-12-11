@@ -1,4 +1,3 @@
-using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -8,7 +7,6 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] InputActionReference moveReference;
     [SerializeField] InputActionReference jumpReference;
     [SerializeField] InputActionReference sprintReference;
-    [SerializeField] private Transform cameraTransform;
 
     [Header("Movement")]
     [SerializeField] float moveSpeed = 5f;
@@ -45,6 +43,7 @@ public class PlayerMovement : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (Time.timeScale == 0f) return;
         Walk();
         ApplyGravity();
         Jump();

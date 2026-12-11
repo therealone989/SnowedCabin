@@ -31,6 +31,7 @@ public class AxeAttack : MonoBehaviour
 
     private void Update()
     {
+        if(Time.timeScale == 0) return;
         if(attackReference.action.WasPressedThisFrame())
         {
             Attack();

@@ -12,6 +12,7 @@ public class PlayerInteraction : MonoBehaviour
     public IInteractable CurrentInteractable => currentInteractable;
     private void Update()
     {
+        if(Time.timeScale == 0) return;
         UpdateTarget();
 
         Repairable target = playerRepair.CurrentTarget;

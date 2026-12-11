@@ -58,6 +58,8 @@ public class CrossbowAttack : MonoBehaviour
 
     private void Update()
     {
+        if (Time.timeScale == 0) return;
+        
         if (cooldownTimer > 0)
         {
             cooldownTimer -= Time.deltaTime;

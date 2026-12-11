@@ -48,6 +48,7 @@ public class PlayerHotbar : MonoBehaviour
 
     private void Update()
     {
+        if (Time.timeScale == 0f) return;
         for (int i = 0; i < slotInputs.Length; i++)
         {
             if (slotInputs[i].action.WasPressedThisFrame())
@@ -67,7 +68,7 @@ public class PlayerHotbar : MonoBehaviour
             ? Mathf.Max(1, item.maxStack)
             : 1;
 
-        // 1. Vorhandene Stacks auffüllen
+        // 1. Vorhandene Stacks auffï¿½llen
         if (item.stackable)
         {
             foreach (HotbarSlot slot in slots)

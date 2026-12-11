@@ -26,6 +26,8 @@ public class MouseLook : MonoBehaviour
 
     private void Update()
     {
+        if (Time.timeScale == 0f) return;
+        
         Vector2 lookInput = lookAction.action.ReadValue<Vector2>();
 
         float mouseX = lookInput.x * lookSensibility;

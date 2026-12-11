@@ -28,6 +28,8 @@ public class Flashlight : MonoBehaviour
 
     private void Update()
     {
+        if (Time.timeScale == 0) return;
+        
         if (flashlightReference.action.WasPressedThisFrame())
         {
             ToggleFlashlight();

@@ -9,11 +9,11 @@ EditorBuildSettings:
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
   - enabled: 1
-    path: Assets/Scenes/HausSzene.unity
-    guid: 1d501b1bc4daf304a82518df8e85756f
-  - enabled: 1
     path: Assets/Scenes/MainMenu.unity
     guid: 4a4606ec03ad3b344b1f73d89bef94c3
+  - enabled: 1
+    path: Assets/Scenes/WorldSzene.unity
+    guid: 9043c241538960245b78ade0dee00a02
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
