@@ -18,11 +18,6 @@ public class MouseLook : MonoBehaviour
     {
         lookAction.action.Disable();
     }
-    private void Start()
-    {
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
-    }
 
     private void Update()
     {

@@ -1,5 +1,5 @@
 using UnityEngine;
-
+using System;
 public class DayNightCycle : MonoBehaviour
 {
     [Header("Time Settings")]
@@ -24,6 +24,8 @@ public class DayNightCycle : MonoBehaviour
     public int CurrentDay => currentDay;
 
     public bool IsDayFinished => dayProgress >= 1f;
+    
+    public event Action OnNewDay;
 
     private void Awake()
     {
@@ -59,6 +61,7 @@ public class DayNightCycle : MonoBehaviour
         elapsedTime = 0f;
         dayProgress = 0f;
         currentHour = startHour;
+        OnNewDay?.Invoke();
     }
     public void SetPaused(bool paused)
     {

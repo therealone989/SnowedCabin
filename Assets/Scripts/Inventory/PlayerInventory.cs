@@ -9,7 +9,7 @@ public class PlayerInventory : MonoBehaviour
     public int Parts { get; private set; }
 
     public event Action OnInventoryChanged;
-    
+    public event Action<int> OnPartCollected;
     public void AddRessource(RessourceType type, int amount)
     {
         if (amount <= 0) return;
@@ -27,6 +27,7 @@ public class PlayerInventory : MonoBehaviour
                 break;
             case RessourceType.Parts:
                 Parts += amount;
+                OnPartCollected?.Invoke(Parts);
                 break;
 
         }

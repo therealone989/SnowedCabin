@@ -35,6 +35,7 @@ public class PauseMenu : MonoBehaviour
 
     private void Update()
     {
+        if (Time.timeScale == 0f && !IsPaused) return;
         if (pauseReference.action.WasPressedThisFrame())
         {
             if (settingsPanel.activeSelf)
