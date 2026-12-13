@@ -97,7 +97,7 @@ Material:
     - _DstBlend: 0
     - _DstBlendAlpha: 0
     - _EnvironmentReflections: 1
-    - _Exposure: 0.9430626
+    - _Exposure: 0.63483334
     - _GlossMapScale: 0
     - _Glossiness: 0
     - _GlossyReflections: 0
@@ -118,9 +118,9 @@ Material:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
-    - _GroundColor: {r: 0.7649079, g: 0.8032585, b: 0.8450212, a: 1}
-    - _HorizonColor: {r: 0.7649079, g: 0.8032585, b: 0.8450212, a: 1}
-    - _SkyTint: {r: 0.71820474, g: 0.77616316, b: 0.8272973, a: 1}
+    - _GroundColor: {r: 0.5517002, g: 0.6188606, b: 0.68225455, a: 1}
+    - _HorizonColor: {r: 0.5517002, g: 0.6188606, b: 0.68225455, a: 1}
+    - _SkyTint: {r: 0.48960397, g: 0.5590496, b: 0.6314293, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
