@@ -136,4 +136,27 @@ public class PlayerHotbar : MonoBehaviour
     {
         return slots[SelectedSlot].item;
     }
+    
+    public bool RemoveSelectedItem(int amount = 1)
+    {
+        HotbarSlot slot = slots[SelectedSlot];
+
+        if (slot.item == null || amount <= 0)
+            return false;
+
+        if (slot.amount < amount)
+            return false;
+
+        slot.amount -= amount;
+
+        if (slot.amount <= 0)
+        {
+            slot.item = null;
+            slot.amount = 0;
+        }
+
+        OnHotbarChanged?.Invoke();
+
+        return true;
+    }
 }

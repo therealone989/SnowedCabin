@@ -67,4 +67,31 @@ public class AxeAttack : MonoBehaviour
     {
         isAttacking = false;
     }
+    
+    private void OnDrawGizmosSelected()
+    {
+        if (playerCamera == null) return;
+
+        Vector3 origin = playerCamera.transform.position;
+        Vector3 direction = playerCamera.transform.forward;
+        Vector3 endPosition = origin + direction * attackRange;
+
+        Gizmos.color = Color.red;
+
+        Gizmos.DrawWireSphere(origin, attackRadius);
+        Gizmos.DrawWireSphere(endPosition, attackRadius);
+
+        Gizmos.DrawLine(origin, endPosition);
+
+        Vector3 right = playerCamera.transform.right * attackRadius;
+        Vector3 up = playerCamera.transform.up * attackRadius;
+
+        Gizmos.DrawLine(origin + right, endPosition + right);
+        Gizmos.DrawLine(origin - right, endPosition - right);
+
+        Gizmos.DrawLine(origin + up, endPosition + up);
+        Gizmos.DrawLine(origin - up, endPosition - up);
+    }
+    
+    
 }

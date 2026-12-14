@@ -56,7 +56,7 @@ public class Oven : MonoBehaviour, IInteractable, IInteractionPrompt
             woodLogs[i].SetActive(i < currentLogs);
         }
 
-        if(!audioSource.isPlaying)
+        if (IsBurning && !audioSource.isPlaying)
         {
             audioSource.PlayOneShot(fireSound);
         }

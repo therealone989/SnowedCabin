@@ -5718,7 +5718,7 @@ MonoBehaviour:
   chaseUpdateInterval: 0.3
   attackRange: 10
   attackCooldown: 2.5
-  projectilePrefab: {fileID: 1687967543134547315, guid: d41ccd75d57a2a94fa18fe3c2b2c438b, type: 3}
+  projectilePrefab: {fileID: 1687967543134547315, guid: c9beeac50a1e2f247bdc4f2627ed5096, type: 3}
   firePoint: {fileID: 3609031138726360342}
   rotationSpeed: 8
   eyePoint: {fileID: 3609031138726360342}

@@ -7,7 +7,7 @@ public class Projectile : MonoBehaviour
     [SerializeField] private float speed = 40f;
     [SerializeField] private float damage = 50f;
     [SerializeField] private float lifetime = 5f;
-
+    [SerializeField] private ParticleSystem impactEffect;
     private Rigidbody rb;
     private GameObject owner;
 
@@ -37,7 +37,14 @@ public class Projectile : MonoBehaviour
         {
             damageable.TakeDamage(damage);
         }
-
+        if (impactEffect != null)
+        {
+            Instantiate(
+                impactEffect,
+                transform.position,
+                Quaternion.identity
+            );
+        }
         Destroy(gameObject);
     }
 }

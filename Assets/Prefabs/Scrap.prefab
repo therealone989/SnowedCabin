@@ -29,7 +29,7 @@ Transform:
   m_GameObject: {fileID: 4733484635672360556}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0, z: 1, w: -6.123234e-17}
-  m_LocalPosition: {x: 2.6902387, y: 0.016577214, z: 2.2074926}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.3, y: 0.3, z: 0.3}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -124,4 +124,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ressourceType: 1
-  amount: 1
+  amount: 3

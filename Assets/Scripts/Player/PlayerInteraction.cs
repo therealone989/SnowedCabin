@@ -7,7 +7,7 @@ public class PlayerInteraction : MonoBehaviour
     [SerializeField] private float interactDistance = 3f;
     [SerializeField] private InputActionReference interactReference;
     [SerializeField] private PlayerRepair playerRepair;
-
+    [SerializeField] private PlayerConsumable playerConsumable;
     private IInteractable currentInteractable;
     public IInteractable CurrentInteractable => currentInteractable;
     private void Update()
@@ -46,6 +46,10 @@ public class PlayerInteraction : MonoBehaviour
         if (currentInteractable != null)
         {
             currentInteractable.Interact();
+        }
+        else
+        {
+            playerConsumable.TryUseConsumable();
         }
     }
     
